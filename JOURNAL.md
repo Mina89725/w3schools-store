@@ -48,14 +48,12 @@ gemergt wird.
 
 ### Mina Bleve 
 
-### Patricia Thillaiyampalam-Kocher
-
 #### <TT.MM.JJJJ>
 
 - Gemacht: …
 - Gut gelaufen: …
 - Nicht so gut gelaufen: …
 
-### <Vorname 2>
+### Patricia Thillaiyampalam-Kocher
 
-### <Vorname 3>
+
