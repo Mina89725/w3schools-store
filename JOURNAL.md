@@ -12,9 +12,9 @@ Allein: «Wie ich Git einsetze» statt «Wie wir Git einsetzen».
 
 <!-- Jede Person schreibt unter ihren Vornamen 1–2 Sätze: Was will ich in der Projektarbeit lernen oder erreichen? -->
 
-### Mina Bleve 
 
-### Patricia Thillaiyampalam-Kocher
+
+
 
 ## Konzept
 
@@ -46,7 +46,9 @@ gemergt wird.
 
 <!-- Nach jeder Arbeitssitzung ein Eintrag unter Deinem Vornamen, der neueste oben. Habt Ihr zusammen gearbeitet, schreibt eine Person den Eintrag und nennt alle Beteiligten. -->
 
-### <Vorname 1>
+### Mina Bleve 
+
+### Patricia Thillaiyampalam-Kocher
 
 #### <TT.MM.JJJJ>
 
