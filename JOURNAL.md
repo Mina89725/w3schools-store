@@ -14,6 +14,8 @@ Allein: «Wie ich Git einsetze» statt «Wie wir Git einsetzen».
 ### Patricia Thillaiyampalam-Kocher
 Ich möchte mein Verständnis für das Zusammenspiel von Frontend, REST-API und Datenbank vertiefen und lernen, eine bestehende Webanwendung selbstständig um neue Funktionen zu erweitern. Zudem möchte ich mehr Sicherheit im Umgang mit Git und GitHub sowie in der gemeinsamen Entwicklung von Code gewinnen 
 
+### Mina Bleve
+
 
 
 
@@ -49,7 +51,7 @@ gemergt wird.
 
 ### Patricia Thillaiyampalam-Kocher
 #### 05.12.2026
-- Lernziel definiert
+- Gemacht: Lernziel definiert
 - Gut gelaufen: -
 - Nicht so gut gelaufen: -
 ### Mina Bleve 
@@ -62,7 +64,7 @@ gemergt wird.
 
 ### Patricia Thillaiyampalam-Kocher
 #### 28.11.2026
-- Konzept ausgearbeitet und in Journal übertragen
+- Gemacht: Konzept ausgearbeitet und in Journal übertragen
 - Gut gelaufen: Das Konzept ist greifbar und macht Lust auf mehr
 - nicht so gut gelaufen: GitHub ist für mich noch neu und wenig intuitiv.
 
