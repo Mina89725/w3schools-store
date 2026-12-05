@@ -47,6 +47,11 @@ gemergt wird.
 
 <!-- Nach jeder Arbeitssitzung ein Eintrag unter Deinem Vornamen, der neueste oben. Habt Ihr zusammen gearbeitet, schreibt eine Person den Eintrag und nennt alle Beteiligten. -->
 
+### Patricia Thillaiyampalam-Kocher
+#### 05.12.2026
+- Lernziel definiert
+- Gut gelaufen: -
+- Nicht so gut gelaufen: -
 ### Mina Bleve 
 
 #### <TT.MM.JJJJ>
@@ -61,6 +66,6 @@ gemergt wird.
 - Gut gelaufen: Das Konzept ist greifbar und macht Lust auf mehr
 - nicht so gut gelaufen: GitHub ist für mich noch neu und wenig intuitiv.
 
-#### 28.11.2026
+
 
 
