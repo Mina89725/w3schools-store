@@ -11,7 +11,8 @@ Allein: «Wie ich Git einsetze» statt «Wie wir Git einsetzen».
 ## Ziele
 
 <!-- Jede Person schreibt unter ihren Vornamen 1–2 Sätze: Was will ich in der Projektarbeit lernen oder erreichen? -->
-
+### Patricia Thillaiyampalam-Kocher
+Ich möchte mein Verständnis für das Zusammenspiel von Frontend, REST-API und Datenbank vertiefen und lernen, eine bestehende Webanwendung selbstständig um neue Funktionen zu erweitern. Zudem möchte ich mehr Sicherheit im Umgang mit Git und GitHub sowie in der gemeinsamen Entwicklung von Code gewinnen 
 
 
 
@@ -55,6 +56,10 @@ gemergt wird.
 - Nicht so gut gelaufen: …
 
 ### Patricia Thillaiyampalam-Kocher
+#### 28.11.2026
+- Konzept ausgearbeitet und in Journal übertragen
+- Gut gelaufen: Das Konzept ist greifbar und macht Lust auf mehr
+- nicht so gut gelaufen: GitHub ist für mich noch neu und wenig intuitiv.
 
 #### 28.11.2026
 
