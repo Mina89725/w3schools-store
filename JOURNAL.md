@@ -16,6 +16,7 @@ Ich möchte mein Verständnis für das Zusammenspiel von Frontend, REST-API und 
 
 ### Mina Bleve
 
+Mein Hauptziel ist es, nachzuvollziehen, was hinter einer Seite steckt, die Benutzerinnen und Benutzer sehen: welche Dateitypen es gibt, welche Aufgabe jede Datei übernimmt und warum diese Aufgaben voneinander getrennt sind. Ausserdem will ich verstehen, wie all diese Teile zusammenspielen, vom Klick im Menü über Route, Seite und Service bis zur REST-API und zur Datenbank, damit die Navigation für die Nutzenden einfach und verständlich bleibt.
 
 
 
