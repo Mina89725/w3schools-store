@@ -1,0 +1,23 @@
+<div class="page-header">
+  <h1>Customers</h1>
+</div>
+
+@if (customers.isLoading()) {
+  <p class="message">Loading customers…</p>
+} @else if (customers.error()) {
+  <p class="message message-error">The customers could not be loaded.</p>
+  <button type="button" (click)="customers.reload()">Try again</button>
+} @else {
+  <div class="card-grid">
+    @for (customer of customers.value(); track customer.CustomerID) {
+      <article class="card">
+        <h2>{{ customer.CustomerName }}</h2>
+        <p>{{ customer.ContactName }}</p>
+        <p>{{ customer.Address }}, {{ customer.PostalCode }} {{ customer.City }}</p>
+        <p>{{ customer.Country }}</p>
+      </article>
+    } @empty {
+      <p class="message">No customers found.</p>
+      }
+  </div>
+}
