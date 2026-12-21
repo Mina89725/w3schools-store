@@ -78,6 +78,25 @@ die Anfrage an `GET http://localhost:3000/suppliers` weiter.
 
 ### Produkt hinzufügen (POST)
 
+**Was der Use Case tut:** Die Seite «New product» zeigt ein Formular mit fünf beschrifteten Feldern: Name, Supplier ID, Category ID, Unit und Price. Mit «Save product» wird ein neues Produkt in der Datenbank gespeichert. Danach erscheint die Meldung «The product was saved as no. …» mit der neuen Produktnummer, und das Formular wird geleert. Das Formular prüft die Eingaben vor dem Senden: Name und Unit sind Pflicht (höchstens 255 Zeichen), Supplier ID und Category ID müssen mindestens 1 sein, der Preis muss grösser als 0 sein. Bei einem Fehler wird nichts gesendet. Ist die REST-API nicht erreichbar, erscheint ein Hinweis mit dem Befehl `docker-compose up -d`, und die eingegebenen Werte bleiben erhalten.
+
+**Endpoint und Methode:** `POST /api/products`, vom Angular-Entwicklungsserver weitergeleitet an `POST http://localhost:3000/products`. Gesendet werden `ProductName`, `SupplierID`, `CategoryID`, `Unit` und `Price`, aber keine `ProductID`, denn die Nummer vergibt die Datenbank. Die Antwort enthält `insertId`, das ist die Nummer des neuen Produkts.
+
+**Im Browser ausprobieren:**
+1. Datenbank und REST-API starten (`docker-compose up -d` in `~/w3schools-database`) und `npm start` in `~/w3schools-store` ausführen.
+2. http://localhost:4200 öffnen und im Menü auf **New product** klicken.
+3. Die Felder ausfüllen, zum Beispiel Name «Test Produkt App», Supplier ID 1, Category ID 1, Unit «10 boxes», Price 9.5.
+4. Auf **Save product** klicken. Es erscheint «The product was saved as no. [Nummer eintragen]».
+5. Zur Kontrolle http://localhost:3000/products öffnen und ans Ende scrollen: Das neue Produkt ist in der Liste, ebenso auf der Seite **Products**.
+
+**Beteiligte Dateien** (in `src/app/`): `products/new-product.ts` (Typ der gesendeten Daten), `products/product-service.ts` (Service mit `createProduct`), `products/product-form/product-form.ts` und `.html` (Seite), `app.routes.ts` (Route `/products/new`), `app.html` (Menülink «New product»).
+
+**Tests:** `npm test`. `product-service.spec.ts` prüft mit einer simulierten API den Aufruf `POST /api/products`, die gesendeten Daten und die zurückgegebene Nummer. `product-form.spec.ts` prüft mit einem simulierten Service, dass leere Felder nichts senden, dass ein gültiges Produkt gesendet und die neue Nummer angezeigt wird, dass der Grund einer Ablehnung erscheint und dass bei nicht erreichbarer REST-API ein Hinweis erscheint und die Eingaben bleiben.
+
+**Barrierefreiheit:** Die Seite wurde in Firefox mit «Überprüfung auf Probleme» geprüft (Filter «Alle Probleme», «Textbeschriftung», «Kontrast» und «Tastatur»): keine Befunde. Struktur: Die Seite hat die Bereiche banner, navigation und main, einen h1 «New product» und ein Formular mit fünf Feldern. Textalternativen: Es gibt keine Bilder. Beschriftungen: Jedes Feld hat ein label. Tastatur: Die Seite wurde einmal nur mit der Tastatur bedient. Mit Tab sind die Links im Menü erreichbar.
+
+
+
 ### Kategorie hinzufügen (POST)
 
 ### Produkt bearbeiten (PATCH)
