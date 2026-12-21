@@ -16,6 +16,7 @@ Ich möchte mein Verständnis für das Zusammenspiel von Frontend, REST-API und 
 
 ### Mina Bleve
 
+Mein Hauptziel ist es, nachzuvollziehen, was hinter einer Seite steckt, die Benutzerinnen und Benutzer sehen: welche Dateitypen es gibt, welche Aufgabe jede Datei übernimmt und warum diese Aufgaben voneinander getrennt sind. Ausserdem will ich verstehen, wie all diese Teile zusammenspielen, vom Klick im Menü über Route, Seite und Service bis zur REST-API und zur Datenbank, damit die Navigation für die Nutzenden einfach und verständlich bleibt.
 
 
 
@@ -54,19 +55,45 @@ gemergt wird.
 - Gemacht: Lernziel definiert
 - Gut gelaufen: -
 - Nicht so gut gelaufen: -
-### Mina Bleve 
 
-#### <TT.MM.JJJJ>
-
-- Gemacht: …
-- Gut gelaufen: …
-- Nicht so gut gelaufen: …
 
 ### Patricia Thillaiyampalam-Kocher
 #### 28.11.2026
 - Gemacht: Konzept ausgearbeitet und in Journal übertragen
 - Gut gelaufen: Das Konzept ist greifbar und macht Lust auf mehr
 - nicht so gut gelaufen: GitHub ist für mich noch neu und wenig intuitiv.
+
+
+
+
+
+### Mina Bleve 
+#### 14.–15.12.2026
+
+**Was ich gemacht habe:** Use Case «Kunden anzeigen» (Branch `get-customers`)
+
+- Branch `get-customers` erstellt (`git switch -c get-customers`).
+- Datenbank und REST-API mit Docker gestartet und
+  http://localhost:3000/customers im Browser angeschaut, um die Feldnamen zu notieren.
+- Modell `customer.ts` erstellt.
+- Service mit `ng generate` angelegt: zuerst den Test `customer-service.spec.ts`
+  geschrieben, dann `customer-service.ts` mit der Methode `getCustomers()`.
+- Seite mit `ng generate` angelegt: zuerst den Test `customer-list.spec.ts` (rot), dann
+  `customer-list.ts` und `customer-list.html`, danach war der Test grün (16 von 16).
+  Die Datei `customer-list.css` bleibt leer, weil die Seite die gemeinsamen Stile
+  verwendet.
+- Route `/customers` in `app.routes.ts` und Menülink in `app.html` ergänzt.
+
+**Was gut lief:** Mit den Dateien der Produkte als Beispiel konnte ich die Dateien für
+die Kunden erstellen.
+
+**Was nicht so gut lief:** Ich führte `npm test` im falschen Ordner (`~`) aus (Fehler
+`ENOENT package.json`). Die Befehle gehören in `~/w3schools-store`. Beim Start meldete
+sich «Port 4200 is already in use», weil die App schon in einem anderen Terminal lief.
+
+
+
+
 
 
 
