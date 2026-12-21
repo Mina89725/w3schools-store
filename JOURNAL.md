@@ -84,14 +84,29 @@ gemergt wird.
   verwendet.
 - Route `/customers` in `app.routes.ts` und Menülink in `app.html` ergänzt.
 
-**Was gut lief:** Mit den Dateien der Produkte als Beispiel konnte ich die Dateien für
-die Kunden erstellen.
+**Was gut lief:** 
+Mit den Dateien der Produkte als Beispiel konnte ich die Dateien für die Kunden erstellen.
 
-**Was nicht so gut lief:** Ich führte `npm test` im falschen Ordner (`~`) aus (Fehler
-`ENOENT package.json`). Die Befehle gehören in `~/w3schools-store`. Beim Start meldete
-sich «Port 4200 is already in use», weil die App schon in einem anderen Terminal lief.
+**Was nicht so gut lief:** 
+Ich führte `npm test` im falschen Ordner (`~`) aus (Fehler `ENOENT package.json`). Die Befehle gehören in `~/w3schools-store`. Beim Start meldete sich «Port 4200 is already in use», weil die App schon in einem anderen Terminal lief.
 
 
+### Mina Bleve 
+#### 20.-21.12.2026
+
+**Was ich gemacht habe:** Use Case «Kunden anzeigen» abgeschlossen und zur Review gegeben
+
+- Den Fehlerfall getestet: Mit `docker-compose stop` erscheint die Meldung «The customers could not be loaded.» mit dem Button «Try again». Nach dem Neustart lädt der Button die Kunden wieder.
+- Die Barrierefreiheit der Seite «Customers» in Firefox geprüft: Struktur (banner, navigation, main, contentinfo, h1 und h2) und die Filter «Alle Probleme», «Textbeschriftung», «Kontrast» und «Tastatur» ohne Befunde. Die Seite einmal nur mit der Tastatur (Tab) bedient.
+- Die Änderungen committet (`git commit`) und den Branch `get-customers` auf GitHub gepusht.
+- Einen Pull Request in den `main` meines Forks eröffnet und Patricia als Reviewerin angefragt.
+- Im `main` ein Gerüst für das README angelegt: die Tabelle mit den 12 Use Cases und je einen Titel pro Use Case, ohne den Text von Leandro zu löschen. So schreibt jede Person nur in ihren Abschnitten, und es gibt weniger Konflikte.
+
+**Was gut lief:** Mit dem Gerüst im README ist klar, wo jede Person ihren Use Case beschreibt. Ich habe gelernt, wie Git und GitHub zusammenhängen, und wie ich bei einem Pull Request eine Review von Patricia anfordere. Im Umgang mit GitHub bin ich sicherer geworden.
+
+**Was nicht so gut lief:**
+- Beim Push meldete GitHub «Password authentication is not supported». Ich musste einen Personal Access Token erstellen.
+- Beim Arbeiten zu zweit müssen mögliche Konflikte berücksichtigt werden. Darum habe ich eine allgemeine Struktur für das README erstellt. Trotzdem gab es einen Konflikt im README, den ich auf GitHub gelöst habe.
 
 
 
