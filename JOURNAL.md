@@ -51,6 +51,12 @@ gemergt wird.
 <!-- Nach jeder Arbeitssitzung ein Eintrag unter Deinem Vornamen, der neueste oben. Habt Ihr zusammen gearbeitet, schreibt eine Person den Eintrag und nennt alle Beteiligten. -->
 
 ### Patricia Thillaiyampalam-Kocher
+#### 21.12.2026
+- Gemacht: Use Case «Kunden anzeigen» lokal getestet, Pull Request geprüft und gemergt.
+- Gut gelaufen: Kundenanzeige und REST-API funktionieren.
+- Nicht so gut gelaufen: Die VM war zunächst mit dem Repository des Dozenten verbunden. Dies konnte korrigiert werden.
+
+### Patricia Thillaiyampalam-Kocher
 #### 05.12.2026
 - Gemacht: Lernziel definiert
 - Gut gelaufen: -
