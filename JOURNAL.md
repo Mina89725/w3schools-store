@@ -52,9 +52,9 @@ gemergt wird.
 
 ### Patricia Thillaiyampalam-Kocher
 #### 21.12.2026
-- Gemacht: Use Case «Kunden anzeigen» lokal getestet, Pull Request geprüft und gemergt.
-- Gut gelaufen: Kundenanzeige und REST-API funktionieren.
-- Nicht so gut gelaufen: Die VM war zunächst mit dem Repository des Dozenten verbunden. Dies konnte korrigiert werden.
+- Gemacht: Die Use Cases «Kunden anzeigen» (GET /customers) und «Lieferanten anzeigen» (GET /suppliers) lokal getestet und die Pull Requests reviewed.
+- Gut gelaufen: Beide Ansichten konnten erfolgreich aufgerufen und die Daten aus der REST-API korrekt angezeigt werden.
+- Nicht so gut gelaufen: Die VM war zunächst noch mit dem Repository des Dozenten verbunden. Nach der Umstellung auf unseren gemeinsamen Fork konnten beide Branches erfolgreich geladen und getestet werden.
 
 ### Patricia Thillaiyampalam-Kocher
 #### 05.12.2026
