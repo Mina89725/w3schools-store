@@ -52,45 +52,25 @@ prüft mit einem simulierten Service, dass der Name eines Kunden auf der Seite e
 
 **Was der Use Case tut:** Die Seite «Suppliers» zeigt alle Lieferanten aus der
 Datenbank als Karten (Name, Kontaktperson, Adresse mit PLZ und Ort, Land und
-Telefonnummer). Beim Laden erscheint «Loading suppliers…», bei einem Fehler eine
-Meldung mit dem Button «Try again», bei einer leeren Liste «No suppliers found.».
-**Endpoint und Methode:** `GET /api/suppliers`, vom Angular-Entwicklungsserver
-weitergeleitet an `GET http://localhost:3000/suppliers`.
+Telefonnummer). Läuft die REST-API nicht, erscheint eine Fehlermeldung mit dem Button «Try again».
+
+**Endpoint und Methode:** `GET /api/suppliers`. Der Angular-Entwicklungsserver leitet
+die Anfrage an `GET http://localhost:3000/suppliers` weiter.
+
 **Im Browser ausprobieren:**
-1. REST-API starten (`docker-compose up -d` in `~/w3schools-database`) und
-   `npm start` in `~/w3schools-store` ausführen.
+1. Datenbank und REST-API starten (`docker-compose up -d` in `~/w3schools-database`)
+   und die App starten (`npm start` in `~/w3schools-store`).
 2. http://localhost:4200 öffnen und im Menü auf **Suppliers** klicken.
 3. Die Lieferanten erscheinen als Karten, die erste ist «Exotic Liquid».
 4. Zum Vergleich http://localhost:3000/suppliers öffnen: Es zeigt dieselben
    Lieferanten als JSON.
-5. Fehlerfall: `docker-compose stop` in `~/w3schools-database`, Seite neu laden:
-   Fehlermeldung. Nach `docker-compose start` lädt «Try again» die Daten wieder.
-**Beteiligte Dateien** (in `src/app/`):
-| Datei | Aufgabe |
-|-------|---------|
-| `suppliers/supplier.ts` | Modell: Felder eines Lieferanten |
-| `suppliers/supplier-service.ts` | Service: lädt die Lieferanten mit `GET /api/suppliers` |
-| `suppliers/supplier-list/supplier-list.ts` | Komponente: holt die Daten und verwaltet Laden und Fehler |
-| `suppliers/supplier-list/supplier-list.html` | Template: Karten, Ladezustand, Fehler, leere Liste |
-| `suppliers/supplier-list/supplier-list.css` | leer, es gelten die gemeinsamen Stile aus `src/styles.css` |
-| `app.routes.ts` | Route `/suppliers` zeigt `SupplierList` |
-| `app.html` | Menülink «Suppliers» |
-| `suppliers/supplier-service.spec.ts` | Test des Service |
-| `suppliers/supplier-list/supplier-list.spec.ts` | Test der Seite |
-**Ablauf:** Klick auf «Suppliers» → Route `/suppliers` → `SupplierList` →
-`SupplierService.getSuppliers()` → `GET /api/suppliers` → Proxy → REST-API
-(Port 3000) → Datenbank.
-**Tests:** `npm test`. Der Service-Test prüft mit einer simulierten API, dass
-`GET /api/suppliers` aufgerufen wird und die Lieferanten zurückkommen. Der
-Seitentest prüft mit einem simulierten Service, dass der Name eines Lieferanten
-erscheint.
-**Barrierefreiheit:** Geprüft in Firefox mit «Überprüfung auf Probleme» und «Alle
-Probleme» sowie mit der Tastatur.
-Struktur: Bereiche banner, navigation, main und contentinfo, ein h1 «Suppliers»
-und ein h2 pro Lieferant. Textalternativen: keine Bilder auf der Seite.
-Beschriftungen: keine Eingabefelder, daher nicht anwendbar. Tastatur: [Ergebnis
-der Prüfung mit Tab eintragen, z. B. Menülinks mit Tab erreichbar, Fokus sichtbar].
+5. Fehlerfall: In `~/w3schools-database` `docker-compose stop` ausführen und die Seite neu laden. Es erscheint die Fehlermeldung. Nach `docker-compose start` lädt «Try again» die Lieferanten wieder.
 
+**Beteiligte Dateien** (in `src/app/`): `suppliers/supplier.ts` (Modell), `suppliers/supplier-service.ts` (Service), `suppliers/supplier-list/supplier-list.ts`, `.html` und `.css` (Seite), `app.routes.ts` (Route), `app.html` (Menülink).
+ 
+**Tests:** `npm test`. `supplier-service.spec.ts` prüft mit einer simulierten API den Aufruf `GET /api/suppliers` und die zurückgegebenen Lieferanten. `supplier-list.spec.ts` prüft mit einem simulierten Service, dass der Name eines Lieferanten auf der Seite erscheint.
+ 
+**Barrierefreiheit:** Die Seite wurde in Firefox mit «Überprüfung auf Probleme» geprüft (Filter «Alle Probleme», «Textbeschriftung», «Kontrast» und «Tastatur»): keine Befunde. Struktur: Die Seite hat die Bereiche banner, navigation, main und contentinfo, einen h1 «Suppliers» und pro Lieferant einen h2. Textalternativen: Es gibt keine Bilder. Beschriftungen: Es gibt keine Eingabefelder. Tastatur: Die Seite wurde einmal nur mit der Tastatur bedient. Mit Tab sind die Links im Menü erreichbar.
 
 
 
