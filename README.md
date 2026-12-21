@@ -1,3 +1,52 @@
+## Use Cases
+
+| # | Use Case | Methode | Endpoint |
+|---|----------|---------|----------|
+| 1 | Kunden anzeigen | GET | `/customers` |
+| 2 | Lieferanten anzeigen | GET | `/suppliers` |
+| 3 | Kategorien anzeigen | GET | `/categories` |
+| 4 | Produkt hinzufügen | POST | `/products` |
+| 5 | Kategorie hinzufügen | POST | `/categories` |
+| 6 | Produkt bearbeiten | PATCH | `/products/<ID>` |
+| 7 | Kategorie bearbeiten | PATCH | `/categories/<ID>` |
+| 8 | Produkt löschen | DELETE | `/products/<ID>` |
+| 9 | Kategorie löschen | DELETE | `/categories/<ID>` |
+| 10 | Produktsuche | | |
+| 11 | Kategoriefilter | | |
+| 12 | Preissortierung | | |
+
+### Kunden anzeigen (GET)
+
+### Lieferanten anzeigen (GET)
+
+### Kategorien anzeigen (GET)
+
+### Produkt hinzufügen (POST)
+
+### Kategorie hinzufügen (POST)
+
+### Produkt bearbeiten (PATCH)
+
+### Kategorie bearbeiten (PATCH)
+
+### Produkt löschen (DELETE)
+
+### Kategorie löschen (DELETE)
+
+### Produktsuche
+
+### Kategoriefilter
+
+### Preissortierung
+
+
+
+
+
+
+
+
+
 # w3schools-store
 
 A small web shop built with [Angular](https://angular.dev). It shows the products of the
