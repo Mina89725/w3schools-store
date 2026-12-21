@@ -1,0 +1,24 @@
+<div class="page-header">
+  <h1>Suppliers</h1>
+</div>
+@if (suppliers.isLoading()) {
+  <p class="message">Loading suppliers…</p>
+} @else if (suppliers.error()) {
+  <p class="message message-error">The suppliers could not be loaded.</p>
+  <button type="button" (click)="suppliers.reload()">Try again</button>
+} @else {
+  <div class="card-grid">
+    @for (supplier of suppliers.value(); track supplier.SupplierID) {
+      <article class="card">
+        <h2>{{ supplier.SupplierName }}</h2>
+        <p>{{ supplier.ContactName }}</p>
+        <p>{{ supplier.Address }}, {{ supplier.PostalCode }} {{ supplier.City }}</p>
+        <p>{{ supplier.Country }}</p>
+        <p>{{ supplier.Phone }}</p>
+      </article>
+    } @empty {
+      <p class="message">No suppliers found.</p>
+    }
+  </div>
+}
+
