@@ -2,7 +2,6 @@
   <h1>Products</h1>
   <p class="lead">Fine foods and drinks, straight from the w3schools database.</p>
 </header>
-
 @if (products.isLoading()) {
   <p class="message" role="status">Loading products…</p>
 } @else if (products.error()) {
@@ -26,7 +25,13 @@
         <p class="product-price">
           <span class="currency">CHF</span> {{ product.Price | number: '1.2-2' }}
         </p>
+        <a
+          [routerLink]="['/products', product.ProductID, 'edit']"
+          [attr.aria-label]="'Change ' + product.ProductName"
+          >Change</a
+        >
       </li>
     }
   </ul>
 }
+

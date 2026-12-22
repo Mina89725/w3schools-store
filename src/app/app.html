@@ -1,7 +1,7 @@
 <header class="site-header">
   <a class="brand" routerLink="/">w3schools<span class="brand-suffix">-store</span></a>
   <nav aria-label="Main">
-    <a routerLink="/products" routerLinkActive="active" ariaCurrentWhenActive="page">Products</a>
+    <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Products</a>
     <a routerLink="/products/new" routerLinkActive="active" ariaCurrentWhenActive="page">New product</a>
     <a routerLink="/customers" routerLinkActive="active" ariaCurrentWhenActive="page">Customers</a>
     <a routerLink="/suppliers" routerLinkActive="active" ariaCurrentWhenActive="page">Suppliers</a>

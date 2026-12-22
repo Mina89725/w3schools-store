@@ -101,6 +101,24 @@ die Anfrage an `GET http://localhost:3000/suppliers` weiter.
 
 ### Produkt bearbeiten (PATCH)
 
+**Was der Use Case tut:** Auf der Seite «Products» hat jede Karte einen Link «Change». Er öffnet die Seite «Change product». Die Seite lädt das Produkt und zeigt es in einem Formular mit fünf beschrifteten Feldern: Name, Supplier ID, Category ID, Unit und Price. Mit «Save changes» wird das Produkt geändert, danach erscheint «The product was saved.» und die Werte bleiben im Formular stehen. Das Formular prüft die Eingaben vor dem Senden: Name und Unit sind Pflicht (höchstens 255 Zeichen), Supplier ID und Category ID müssen mindestens 1 sein, der Preis muss grösser als 0 sein. Bei einem Fehler wird nichts gesendet, und der Cursor springt in das erste fehlerhafte Feld. Gibt es kein Produkt mit dieser Nummer, erscheint «The product could not be found.» statt des Formulars. Lehnt die REST-API die Änderung ab, erscheint der Grund. Ist die REST-API nicht erreichbar, erscheint "This Product could no be loaded" mit dem Befehl `docker-compose up -d`.
+
+**Endpoint und Methode:** `GET /api/products/<Nummer>` lädt das Produkt und `PATCH /api/products/<Nummer>` speichert die Änderung. Der Angular-Entwicklungsserver leitet beide Anfragen an `http://localhost:3000/products/<Nummer>` weiter. Das GET liefert eine Liste mit einem Eintrag, deshalb nimmt der Service mit `rows[0]` das erste Element. Das PATCH sendet die fünf Felder des Formulars und antwortet mit `affectedRows`: 1, wenn das Produkt existiert, 0, wenn nicht.
+
+**Im Browser ausprobieren:**
+1. REST-API starten (`docker-compose up -d` in `~/w3schools-database`) und `npm start` in `~/w3schools-store` ausführen.
+2. http://localhost:4200/products öffnen und bei einem Testprodukt auf **Change** klicken.
+3. Das Formular zeigt die aktuellen Werte. Einen Wert ändern und auf **Save changes** klicken. Es erscheint «The product was saved.».
+4. Zur Kontrolle http://localhost:3000/products/<Nummer> öffnen: Es zeigt die neuen Werte. Auch die Karte auf der Seite **Products** zeigt sie.
+
+**Beteiligte Dateien** (in `src/app/`): `products/product-service.ts` (Service mit `getProduct` und `updateProduct`), `products/product-edit/product-edit.ts` und `.html` (Seite), `products/product-list/product-list.ts` und `.html` (Link «Change» auf jeder Karte), `app.routes.ts` (Route `/products/:id/edit`), `app.html` (Menülink «Products» mit `exact: true`, damit er nur auf `/products` hervorgehoben wird).
+
+**Tests:** `npm test`. `product-service.spec.ts` prüft mit einer simulierten API die Aufrufe `GET /api/products/<Nummer>` und `PATCH /api/products/<Nummer>`, die gesendeten Daten und den Fall, dass kein Produkt existiert. `product-edit.spec.ts` prüft mit einem simulierten Service und einer simulierten Route, dass die aktuellen Werte im Formular erscheinen, dass die Änderung mit der Nummer gesendet wird, dass bei fehlendem Produkt eine Meldung erscheint und dass der Grund einer Ablehnung angezeigt wird. `product-list.spec.ts` prüft, dass jede Karte auf ihre Änderungsseite verlinkt.
+
+**Barrierefreiheit:** Die Seite wurde in Firefox mit «Überprüfung auf Probleme» geprüft (Filter «Alle Probleme»): keine Befunde. Struktur: Die Seite hat die Bereiche banner, navigation, main und contentinfo, einen h1 «Change product» und ein Formular mit fünf Feldern. Textalternativen: Es gibt keine Bilder. Beschriftungen: Jedes Feld hat ein label. Die Links «Change» auf der Seite «Products» tragen ein `aria-label` mit dem Produktnamen, zum Beispiel «Change Chais». Tastatur: Die Seite wurde einmal nur mit der Tastatur bedient. Mit Tab sind die Menülinks, die Felder und der Button erreichbar.
+
+
+
 ### Kategorie bearbeiten (PATCH)
 
 ### Produkt löschen (DELETE)

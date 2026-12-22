@@ -1,0 +1,113 @@
+<header class="page-header">
+  <h1>Change product</h1>
+  <p class="lead">Change a product in the w3schools database.</p>
+</header>
+@if (loading()) {
+  <p class="message" role="status">Loading product…</p>
+} @else if (notFound()) {
+  <p class="message message-error" role="alert">The product could not be found.</p>
+} @else if (loadFailed()) {
+  <div class="message message-error" role="alert">
+    <h2>The product could not be loaded</h2>
+    <p>
+      The store cannot reach the REST API. Check that it is running: open a terminal in
+      <code>~/w3schools-database</code> and run <code>docker-compose up -d</code>. Then reload the page.
+    </p>
+  </div>
+} @else {
+  <form class="form" [formRoot]="productForm">
+    <div class="form-field">
+      <label for="product-name">Name</label>
+      <input
+        id="product-name"
+        [formField]="productForm.ProductName"
+        [attr.aria-invalid]="showsError(productForm.ProductName)"
+        aria-describedby="product-name-error"
+      />
+      @if (showsError(productForm.ProductName)) {
+        <p class="field-error" id="product-name-error">
+          {{ productForm.ProductName().errors()[0].message }}
+        </p>
+      }
+    </div>
+    <div class="form-field">
+      <label for="product-supplier">Supplier ID</label>
+      <input
+        id="product-supplier"
+        type="number"
+        [formField]="productForm.SupplierID"
+        [attr.aria-invalid]="showsError(productForm.SupplierID)"
+        aria-describedby="product-supplier-error"
+      />
+      @if (showsError(productForm.SupplierID)) {
+        <p class="field-error" id="product-supplier-error">
+          {{ productForm.SupplierID().errors()[0].message }}
+        </p>
+      }
+    </div>
+    <div class="form-field">
+      <label for="product-category">Category ID</label>
+      <input
+        id="product-category"
+        type="number"
+        [formField]="productForm.CategoryID"
+        [attr.aria-invalid]="showsError(productForm.CategoryID)"
+        aria-describedby="product-category-error"
+      />
+      @if (showsError(productForm.CategoryID)) {
+        <p class="field-error" id="product-category-error">
+          {{ productForm.CategoryID().errors()[0].message }}
+        </p>
+      }
+    </div>
+    <div class="form-field">
+      <label for="product-unit">Unit</label>
+      <input
+        id="product-unit"
+        [formField]="productForm.Unit"
+        [attr.aria-invalid]="showsError(productForm.Unit)"
+        aria-describedby="product-unit-error"
+      />
+      @if (showsError(productForm.Unit)) {
+        <p class="field-error" id="product-unit-error">
+          {{ productForm.Unit().errors()[0].message }}
+        </p>
+      }
+    </div>
+    <div class="form-field">
+      <label for="product-price">Price</label>
+      <input
+        id="product-price"
+        type="number"
+        step="0.01"
+        [formField]="productForm.Price"
+        [attr.aria-invalid]="showsError(productForm.Price)"
+        aria-describedby="product-price-error"
+      />
+      @if (showsError(productForm.Price)) {
+        <p class="field-error" id="product-price-error">
+          {{ productForm.Price().errors()[0].message }}
+        </p>
+      }
+    </div>
+    <button type="submit">Save changes</button>
+  </form>
+  @if (saved()) {
+    <p class="message message-success" role="status">The product was saved.</p>
+  }
+  @if (refusal()) {
+    <div class="message message-error" role="alert">
+      <h2>The product could not be saved</h2>
+      <p>The REST API refused it: {{ refusal() }}</p>
+    </div>
+  }
+  @if (saveFailed()) {
+    <div class="message message-error" role="alert">
+      <h2>The product could not be saved</h2>
+      <p>
+        The store cannot reach the REST API. Check that it is running: open a terminal in
+        <code>~/w3schools-database</code> and run <code>docker-compose up -d</code>. Then save again.
+      </p>
+    </div>
+  }
+}

@@ -20,30 +20,54 @@ const testProdukt: NewProduct = {
   Unit: '10 boxes',
   Price: 9.5,
 };
+function setUp() {
+  TestBed.configureTestingModule({
+    providers: [provideHttpClient(), provideHttpClientTesting()],
+  });
+  return {
+    service: TestBed.inject(ProductService),
+    api: TestBed.inject(HttpTestingController),
+  };
+}
 describe('ProductService', () => {
   it('loads all products from GET /api/products', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
-    });
-    const service = TestBed.inject(ProductService);
-    const api = TestBed.inject(HttpTestingController);
+    const { service, api } = setUp();
     const products = firstValueFrom(service.getProducts());
     const request = api.expectOne('/api/products');
     request.flush([chais]);
     expect(request.request.method).toBe('GET');
     expect(await products).toEqual([chais]);
   });
+  it('loads one product with GET /api/products/1', async () => {
+    const { service, api } = setUp();
+    const product = firstValueFrom(service.getProduct(1));
+    const request = api.expectOne('/api/products/1');
+    request.flush([chais]);
+    expect(request.request.method).toBe('GET');
+    expect(await product).toEqual(chais);
+  });
+  it('returns undefined when no product has this ID', async () => {
+    const { service, api } = setUp();
+    const product = firstValueFrom(service.getProduct(999));
+    api.expectOne('/api/products/999').flush([]);
+    expect(await product).toBeUndefined();
+  });
   it('saves a product with POST /api/products and returns its new ID', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
-    });
-    const service = TestBed.inject(ProductService);
-    const api = TestBed.inject(HttpTestingController);
+    const { service, api } = setUp();
     const newId = firstValueFrom(service.createProduct(testProdukt));
     const request = api.expectOne('/api/products');
     request.flush({ affectedRows: 1, insertId: 78 });
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual(testProdukt);
     expect(await newId).toBe(78);
+  });
+  it('changes a product with PATCH /api/products/78 and returns the affected rows', async () => {
+    const { service, api } = setUp();
+    const affected = firstValueFrom(service.updateProduct(78, testProdukt));
+    const request = api.expectOne('/api/products/78');
+    request.flush({ affectedRows: 1, insertId: 0 });
+    expect(request.request.method).toBe('PATCH');
+    expect(request.request.body).toEqual(testProdukt);
+    expect(await affected).toBe(1);
   });
 });
