@@ -16,10 +16,6 @@
 @if (deleteFailed()) {
   <div class="message message-error" role="alert">
     <h2>The product could not be deleted</h2>
-    <p>
-      The store cannot reach the REST API. Check that it is running: open a terminal in
-      <code>~/w3schools-database</code> and run <code>docker-compose up -d</code>. Then try again.
-    </p>
   </div>
 }
 @if (products.isLoading()) {

@@ -2,7 +2,6 @@
   <h1>New shipper</h1>
   <p class="lead">Add a delivery company to the w3schools database.</p>
 </header>
-
 <form class="form" [formRoot]="shipperForm">
   <div class="form-field">
     <label for="shipper-name">Name</label>
@@ -18,7 +17,6 @@
       </p>
     }
   </div>
-
   <div class="form-field">
     <label for="shipper-phone">Phone</label>
     <input
@@ -34,29 +32,21 @@
       </p>
     }
   </div>
-
   <button type="submit">Save shipper</button>
 </form>
-
 @if (savedShipperId()) {
   <p class="message message-success" role="status">
     The shipper was saved as no. {{ savedShipperId() }}.
   </p>
 }
-
 @if (refusal()) {
   <div class="message message-error" role="alert">
     <h2>The shipper could not be saved</h2>
     <p>The REST API refused it: {{ refusal() }}</p>
   </div>
 }
-
 @if (saveFailed()) {
   <div class="message message-error" role="alert">
     <h2>The shipper could not be saved</h2>
-    <p>
-      The store cannot reach the REST API. Check that it is running: open a terminal in
-      <code>~/w3schools-database</code> and run <code>docker-compose up -d</code>. Then save again.
-    </p>
   </div>
 }

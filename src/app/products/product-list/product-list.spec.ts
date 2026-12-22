@@ -146,7 +146,7 @@ describe('ProductList', () => {
     expect(page.querySelectorAll('li')).toHaveLength(1);
   });
 
-  it('explains what to check when the REST API cannot be reached while deleting', async () => {
+  it('tells the user that the product could not be deleted, without any technical text', async () => {
     const fixture = showProductList(
       () => of([chais]),
       () => apiNotReachable,
@@ -157,7 +157,10 @@ describe('ProductList', () => {
     page.querySelector<HTMLButtonElement>('button[aria-label="Delete Chais"]')?.click();
     await fixture.whenStable();
 
-    expect(page.querySelector('[role="alert"]')?.textContent).toContain('cannot reach the REST API');
+    const message = page.querySelector('[role="alert"]')?.textContent;
+    expect(message).toContain('The product could not be deleted');
+    expect(message).not.toContain('REST API');
+    expect(message).not.toContain('docker-compose');
     expect(page.querySelectorAll('li')).toHaveLength(1);
   });
 });

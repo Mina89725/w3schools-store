@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, Injector, afterNextRender, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -16,6 +16,7 @@ import { ProductService } from '../product-service';
 export class ProductList {
   private readonly productService = inject(ProductService);
   private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
 
   protected readonly products = rxResource({
     stream: () => this.productService.getProducts(),
@@ -39,16 +40,27 @@ export class ProductList {
       const reason = refusalReason(error);
       if (reason) {
         this.deleteRefusal.set(this.friendlyReason(reason));
-        return;
+      } else {
+        this.deleteFailed.set(true);
       }
-      this.deleteFailed.set(true);
     }
+    this.scrollToMessageAfterRender();
   }
 
   private clearDeleteMessages() {
     this.deletedName.set(undefined);
     this.deleteRefusal.set(undefined);
     this.deleteFailed.set(false);
+  }
+
+  private scrollToMessageAfterRender() {
+    afterNextRender(
+      () => {
+        const message = document.querySelector('[role="alert"], [role="status"]');
+        message?.scrollIntoView?.({ block: 'center' });
+      },
+      { injector: this.injector },
+    );
   }
 
   private friendlyReason(reason: string): string {
