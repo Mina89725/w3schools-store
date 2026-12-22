@@ -82,12 +82,15 @@ describe('ProductList', () => {
     expect(page.querySelector('[role="status"]')?.textContent).toContain('no products');
   });
 
-  it('explains what to check when the API cannot be reached', async () => {
+  it('tells the user that the products could not be loaded, without any technical text', async () => {
     const fixture = showProductList(() => apiNotReachable);
     await fixture.whenStable();
     const page: HTMLElement = fixture.nativeElement;
 
-    expect(page.querySelector('[role="alert"]')?.textContent).toContain('REST API');
+    const message = page.querySelector('[role="alert"]')?.textContent;
+    expect(message).toContain('The products could not be loaded');
+    expect(message).not.toContain('REST API');
+    expect(message).not.toContain('docker-compose');
   });
 
   it('loads the products again when you press "Try again"', async () => {
