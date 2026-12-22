@@ -1,4 +1,3 @@
-
 import { HttpClient } from '@angular/common/http';
 import { Service, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
@@ -26,4 +25,10 @@ export class ProductService {
       .patch<ChangeResult>(`${API_BASE_URL}/products/${id}`, product)
       .pipe(map((result) => result.affectedRows));
   }
+  deleteProduct(id: number): Observable<number> {
+    return this.http
+      .delete<ChangeResult>(`${API_BASE_URL}/products/${id}`)
+      .pipe(map((result) => result.affectedRows));
+  }
 }
+

@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { NEVER, Observable, of, throwError } from 'rxjs';
@@ -13,10 +14,23 @@ const chais: Product = {
   Price: 18,
 };
 const apiNotReachable = throwError(() => new Error('API not reachable'));
-function showProductList(getProducts: () => Observable<Product[]>) {
+const apiRefuses = throwError(
+  () =>
+    new HttpErrorResponse({
+      status: 400,
+      error: { error: 'Cannot delete or update a parent row' },
+    }),
+);
+function showProductList(
+  getProducts: () => Observable<Product[]>,
+  deleteProduct: (id: number) => Observable<number> = () => of(1),
+) {
   TestBed.configureTestingModule({
     imports: [ProductList],
-    providers: [provideRouter([]), { provide: ProductService, useValue: { getProducts } }],
+    providers: [
+      provideRouter([]),
+      { provide: ProductService, useValue: { getProducts, deleteProduct } },
+    ],
   });
   const fixture = TestBed.createComponent(ProductList);
   fixture.detectChanges();
@@ -66,6 +80,51 @@ describe('ProductList', () => {
     page.querySelector('button')?.click();
     await fixture.whenStable();
     expect(page.querySelector('[role="alert"]')).toBeNull();
+    expect(page.querySelectorAll('li')).toHaveLength(1);
+  });
+  it('deletes a product with its ID, shows its name and loads the list again', async () => {
+    let rows: Product[] = [chais];
+    let deletedId: number | undefined;
+    const fixture = showProductList(
+      () => of(rows),
+      (id) => {
+        deletedId = id;
+        rows = [];
+        return of(1);
+      },
+    );
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+    page.querySelector<HTMLButtonElement>('li button')?.click();
+    await fixture.whenStable();
+    expect(deletedId).toBe(1);
+    expect(page.querySelector('[role="status"]')?.textContent).toContain('Chais');
+    expect(page.querySelectorAll('li')).toHaveLength(0);
+  });
+  it('shows the reason when the REST API refuses to delete the product', async () => {
+    const fixture = showProductList(
+      () => of([chais]),
+      () => apiRefuses,
+    );
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+    page.querySelector<HTMLButtonElement>('li button')?.click();
+    await fixture.whenStable();
+    expect(page.querySelector('[role="alert"]')?.textContent).toContain(
+      'Cannot delete or update a parent row',
+    );
+    expect(page.querySelectorAll('li')).toHaveLength(1);
+  });
+  it('explains what to check when the REST API cannot be reached while deleting', async () => {
+    const fixture = showProductList(
+      () => of([chais]),
+      () => apiNotReachable,
+    );
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+    page.querySelector<HTMLButtonElement>('li button')?.click();
+    await fixture.whenStable();
+    expect(page.querySelector('[role="alert"]')?.textContent).toContain('cannot reach the REST API');
     expect(page.querySelectorAll('li')).toHaveLength(1);
   });
 });

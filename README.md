@@ -123,6 +123,25 @@ die Anfrage an `GET http://localhost:3000/suppliers` weiter.
 
 ### Produkt löschen (DELETE)
 
+**Was der Use Case tut:** Auf der Seite «Products» hat jede Karte neben dem Link «Change» einen Button «Delete». Er löscht das Produkt aus der Datenbank. Danach lädt die Seite die Liste neu, die Karte verschwindet, und oben erscheint «The product «<Name>» was deleted.». Lehnt die REST-API das Löschen ab, erscheint der Grund, und die Karte bleibt stehen. Das passiert zum Beispiel bei einem Produkt, das in einer Bestellung vorkommt. Ist die REST-API nicht erreichbar, erscheint «The product could not be deleted» mit dem Befehl `docker-compose up -d`, und die Karte bleibt stehen.
+
+**Endpoint und Methode:** `DELETE /api/products/<Nummer>`, vom Angular-Entwicklungsserver weitergeleitet an `DELETE http://localhost:3000/products/<Nummer>`. 
+
+**Im Browser ausprobieren:**
+1. REST-API starten (`docker-compose up -d` in `~/w3schools-database`) und `npm start` in `~/w3schools-store` ausführen.
+2. Mit **New product** ein Testprodukt anlegen, zum Beispiel «Test Löschen».
+3. Auf der Seite **Products** beim Testprodukt auf **Delete** klicken. Es erscheint «The product «Test Löschen» was deleted.» und die Karte verschwindet.
+4. Zur Kontrolle http://localhost:3000/products/<Nummer> öffnen: Es zeigt `[]`.
+
+
+**Beteiligte Dateien** (in `src/app/`): `products/product-service.ts` (Methode `deleteProduct`), `products/product-list/product-list.ts` und `.html` (Button «Delete» und Meldungen).
+
+**Tests:** `npm test`. `product-service.spec.ts` prüft mit einer simulierten API den Aufruf `DELETE /api/products/<Nummer>`, dass keine Daten gesendet werden, und die zurückgegebenen `affectedRows`. `product-list.spec.ts` prüft mit einem simulierten Service, dass das Löschen die Nummer sendet, den Namen anzeigt und die Liste neu lädt, dass der Grund einer Ablehnung erscheint und dass bei nicht erreichbarer REST-API ein Hinweis erscheint.
+
+**Barrierefreiheit:** Die Seite wurde in Firefox mit «Überprüfung auf Probleme» geprüft (Filter «Alle Probleme»): keine Befunde. Textalternativen: Es gibt keine Bilder. Beschriftungen: Die Buttons «Delete» tragen ein Label mit dem Produktnamen, zum Beispiel «Delete Chais». Tastatur: Die Seite wurde einmal nur mit der Tastatur bedient. Mit Tab sind die Menülinks, die Links «Change» und die Buttons «Delete» erreichbar.
+
+
+
 ### Kategorie löschen (DELETE)
 
 ### Produktsuche

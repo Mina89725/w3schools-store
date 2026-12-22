@@ -70,4 +70,13 @@ describe('ProductService', () => {
     expect(request.request.body).toEqual(testProdukt);
     expect(await affected).toBe(1);
   });
+  it('deletes a product with DELETE /api/products/78 and returns the affected rows', async () => {
+    const { service, api } = setUp();
+    const affected = firstValueFrom(service.deleteProduct(78));
+    const request = api.expectOne('/api/products/78');
+    request.flush({ affectedRows: 1, insertId: 0 });
+    expect(request.request.method).toBe('DELETE');
+    expect(request.request.body).toBeNull();
+    expect(await affected).toBe(1);
+  });
 });
