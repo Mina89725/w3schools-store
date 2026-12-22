@@ -77,6 +77,8 @@ gemergt wird.
 
 
 ### Mina Bleve 
+#### 20.-21.12.2026
+
 **Was ich gemacht habe:** Drei Use Cases bearbeitet (Kunden, Lieferanten, Produkt hinzufügen)
 
 **Use Case 1: «Kunden anzeigen» (GET), abgeschlossen und zur Review gegeben**
