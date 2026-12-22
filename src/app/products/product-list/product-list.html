@@ -45,18 +45,22 @@
         <p class="product-price">
           <span class="currency">CHF</span> {{ product.Price | number: '1.2-2' }}
         </p>
-        <a
-          [routerLink]="['/products', product.ProductID, 'edit']"
-          [attr.aria-label]="'Change ' + product.ProductName"
-          >Change</a
-        >
-        <button
-          type="button"
-          (click)="deleteProduct(product)"
-          [attr.aria-label]="'Delete ' + product.ProductName"
-        >
-          Delete
-        </button>
+        <div class="card-actions">
+          <button
+            type="button"
+            (click)="changeProduct(product)"
+            [attr.aria-label]="'Change ' + product.ProductName"
+          >
+            Change
+          </button>
+          <button
+            type="button"
+            (click)="deleteProduct(product)"
+            [attr.aria-label]="'Delete ' + product.ProductName"
+          >
+            Delete
+          </button>
+        </div>
       </li>
     }
   </ul>
