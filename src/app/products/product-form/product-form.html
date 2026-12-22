@@ -87,7 +87,7 @@
 @if (refusal()) {
   <div class="message message-error" role="alert">
     <h2>The product could not be saved</h2>
-    <p>The REST API refused it: {{ refusal() }}</p>
+    <p>{{ refusal() }}</p>
   </div>
 }
 @if (saveFailed()) {

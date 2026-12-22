@@ -1,15 +1,17 @@
-
 import { Component, Injector, afterNextRender, inject, signal } from '@angular/core';
 import { FieldTree, FormField, FormRoot, form, maxLength, min, required } from '@angular/forms/signals';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { refusalReason } from '../../api';
+import { refusalReason, understandableReason } from '../../api';
 import { NewProduct } from '../new-product';
 import { ProductService } from '../product-service';
+
 const longestText = 255;
+
 function emptyProduct(): NewProduct {
   return { ProductName: '', SupplierID: 0, CategoryID: 0, Unit: '', Price: 0 };
 }
+
 @Component({
   imports: [FormField, FormRoot],
   selector: 'app-product-edit',
@@ -19,6 +21,7 @@ export class ProductEdit {
   private readonly productService = inject(ProductService);
   private readonly injector = inject(Injector);
   private readonly id = Number(inject(ActivatedRoute).snapshot.paramMap.get('id'));
+
   protected readonly product = signal(emptyProduct());
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);
@@ -26,6 +29,7 @@ export class ProductEdit {
   protected readonly saved = signal(false);
   protected readonly refusal = signal<string | undefined>(undefined);
   protected readonly saveFailed = signal(false);
+
   protected readonly productForm = form(
     this.product,
     (field) => {
@@ -48,12 +52,15 @@ export class ProductEdit {
       },
     },
   );
+
   constructor() {
     void this.loadProduct();
   }
+
   protected showsError<T>(field: FieldTree<T>): boolean {
     return field().touched() && field().invalid();
   }
+
   private async loadProduct() {
     try {
       const row = await firstValueFrom(this.productService.getProduct(this.id));
@@ -74,6 +81,7 @@ export class ProductEdit {
       this.loading.set(false);
     }
   }
+
   private focusFirstInvalidFieldAfterRender() {
     afterNextRender(
       () => {
@@ -83,6 +91,7 @@ export class ProductEdit {
       { injector: this.injector },
     );
   }
+
   private async saveProduct() {
     this.clearMessages();
     try {
@@ -98,15 +107,17 @@ export class ProductEdit {
       this.showSaveError(error);
     }
   }
+
   private clearMessages() {
     this.saved.set(false);
     this.refusal.set(undefined);
     this.saveFailed.set(false);
   }
+
   private showSaveError(error: unknown) {
     const reason = refusalReason(error);
     if (reason) {
-      this.refusal.set(reason);
+      this.refusal.set(understandableReason(reason));
       return;
     }
     this.saveFailed.set(true);

@@ -101,7 +101,7 @@ describe('ShipperForm', () => {
     expect(page.querySelector<HTMLInputElement>('#shipper-name')?.value).toBe('');
   });
 
-  it('shows the reason when the REST API refuses the shipper', async () => {
+  it('says in one simple sentence that a text is too long when the REST API refuses the shipper', async () => {
     const fixture = showShipperForm(() => apiRefuses);
     const page: HTMLElement = fixture.nativeElement;
 
@@ -109,8 +109,11 @@ describe('ShipperForm', () => {
     page.querySelector('button')?.click();
     await fixture.whenStable();
 
-    expect(page.querySelector('[role="alert"]')?.textContent).toContain('Data too long for column');
-    expect(page.querySelector('[role="alert"]')?.textContent).not.toContain('docker-compose');
+    const message = page.querySelector('[role="alert"]')?.textContent;
+    expect(message).toContain('The shipper could not be saved');
+    expect(message).toContain('One of the texts is too long.');
+    expect(message).not.toContain('Data too long for column');
+    expect(message).not.toContain('REST API');
   });
 
   it('tells the user that the shipper could not be saved, without any technical text', async () => {

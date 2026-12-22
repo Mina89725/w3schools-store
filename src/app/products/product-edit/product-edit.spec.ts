@@ -17,8 +17,15 @@ const testProdukt: Product = {
 };
 
 const apiNotReachable = throwError(() => new Error('API not reachable'));
-const apiRefuses = throwError(
+const apiRefusesTooLong = throwError(
   () => new HttpErrorResponse({ status: 400, error: { error: 'Data too long for column' } }),
+);
+const apiRefusesUnknownSupplier = throwError(
+  () =>
+    new HttpErrorResponse({
+      status: 400,
+      error: { error: 'Cannot add or update a child row: a foreign key constraint fails' },
+    }),
 );
 
 async function showProductEdit(
@@ -105,17 +112,36 @@ describe('ProductEdit', () => {
     expect(page.querySelector('#product-name')).toBeNull();
   });
 
-  it('shows the reason when the REST API refuses the change', async () => {
+  it('says in one simple sentence that a text is too long', async () => {
     const fixture = await showProductEdit(
       () => of(testProdukt),
-      () => apiRefuses,
+      () => apiRefusesTooLong,
     );
     const page: HTMLElement = fixture.nativeElement;
 
     page.querySelector('button')?.click();
     await fixture.whenStable();
 
-    expect(page.querySelector('[role="alert"]')?.textContent).toContain('Data too long for column');
+    const message = page.querySelector('[role="alert"]')?.textContent;
+    expect(message).toContain('The product could not be saved');
+    expect(message).toContain('One of the texts is too long.');
+    expect(message).not.toContain('Data too long for column');
+    expect(message).not.toContain('REST API');
+  });
+
+  it('says in one simple sentence that the supplier or category does not exist', async () => {
+    const fixture = await showProductEdit(
+      () => of(testProdukt),
+      () => apiRefusesUnknownSupplier,
+    );
+    const page: HTMLElement = fixture.nativeElement;
+
+    page.querySelector('button')?.click();
+    await fixture.whenStable();
+
+    const message = page.querySelector('[role="alert"]')?.textContent;
+    expect(message).toContain('The supplier or the category does not exist.');
+    expect(message).not.toContain('foreign key');
   });
 
   it('tells the user that the product could not be saved, without any technical text', async () => {
