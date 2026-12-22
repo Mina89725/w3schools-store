@@ -2,6 +2,26 @@
   <h1>Products</h1>
   <p class="lead">Fine foods and drinks, straight from the w3schools database.</p>
 </header>
+@if (deletedName()) {
+  <p class="message message-success" role="status">
+    The product «{{ deletedName() }}» was deleted.
+  </p>
+}
+@if (deleteRefusal()) {
+  <div class="message message-error" role="alert">
+    <h2>The product could not be deleted</h2>
+    <p>The REST API refused it: {{ deleteRefusal() }}</p>
+  </div>
+}
+@if (deleteFailed()) {
+  <div class="message message-error" role="alert">
+    <h2>The product could not be deleted</h2>
+    <p>
+      The store cannot reach the REST API. Check that it is running: open a terminal in
+      <code>~/w3schools-database</code> and run <code>docker-compose up -d</code>. Then try again.
+    </p>
+  </div>
+}
 @if (products.isLoading()) {
   <p class="message" role="status">Loading products…</p>
 } @else if (products.error()) {
@@ -30,8 +50,14 @@
           [attr.aria-label]="'Change ' + product.ProductName"
           >Change</a
         >
+        <button
+          type="button"
+          (click)="deleteProduct(product)"
+          [attr.aria-label]="'Delete ' + product.ProductName"
+        >
+          Delete
+        </button>
       </li>
     }
   </ul>
 }
-
