@@ -77,21 +77,43 @@ gemergt wird.
 
 
 ### Mina Bleve 
-#### 20.-21.12.2026
+**Was ich gemacht habe:** Drei Use Cases bearbeitet (Kunden, Lieferanten, Produkt hinzufügen)
 
-**Was ich gemacht habe:** Use Case «Kunden anzeigen» abgeschlossen und zur Review gegeben
+**Use Case 1: «Kunden anzeigen» (GET), abgeschlossen und zur Review gegeben**
 
-- Den Fehlerfall getestet: Mit `docker-compose stop` erscheint die Meldung «The customers could not be loaded.» mit dem Button «Try again». Nach dem Neustart lädt der Button die Kunden wieder.
-- Die Barrierefreiheit der Seite «Customers» in Firefox geprüft: Struktur (banner, navigation, main, contentinfo, h1 und h2) und die Filter «Alle Probleme», «Textbeschriftung», «Kontrast» und «Tastatur» ohne Befunde. Die Seite einmal nur mit der Tastatur (Tab) bedient.
-- Die Änderungen committet (`git commit`) und den Branch `get-customers` auf GitHub gepusht.
-- Einen Pull Request in den `main` meines Forks eröffnet und Patricia als Reviewerin angefragt.
-- Im `main` ein Gerüst für das README angelegt: die Tabelle mit den 12 Use Cases und je einen Titel pro Use Case, ohne den Text von Leandro zu löschen. So schreibt jede Person nur in ihren Abschnitten, und es gibt weniger Konflikte.
+- Den Fehlerfall getestet:
+- Die Barrierefreiheit der Seite «Customers» in Firefox geprüft:
+- Die Änderungen committet und den Branch `get-customers` auf GitHub gepusht.
+- Einen Pull Request in den `main` eröffnet und Patricia als Reviewerin angefragt.
+- Im `main` ein Gerüst für das README angelegt: die Tabelle mit den Use Cases und je einen Titel pro Use Case. So schreibt jede Person nur in ihren Abschnitten, und es gibt weniger Konflikte.
 
-**Was gut lief:** Mit dem Gerüst im README ist klar, wo jede Person ihren Use Case beschreibt. Ich habe gelernt, wie Git und GitHub zusammenhängen, und wie ich bei einem Pull Request eine Review von Patricia anfordere. Im Umgang mit GitHub bin ich sicherer geworden.
+**Use Case 2: «Lieferanten anzeigen» (GET)**
+
+- Nachdem Patricia den Pull Request der Kunden geprüft und gemergt hatte, habe ich den `main` aktualisiert und den Branch `get-suppliers` erstellt.
+- Die Daten mit `GET /suppliers` angeschaut und die Feldnamen für das Modell kontrolliert.
+- Modell, Service, Seite «Suppliers», Route und Menülink nach dem Vorbild der Kunden umgesetzt, jeweils mit Test.
+- Den Fehlerfall getestet:
+- Die Barrierefreiheit in Firefox geprüft und den Abschnitt «Lieferanten anzeigen» im README geschrieben.
+- Committet, den Branch gepusht und einen Pull Request eröffnet. Patricia hat ihn geprüft und gemergt.
+
+**Use Case 3: «Produkt hinzufügen» (POST)**
+
+- Nach dem Merge von Patricia den `main` aktualisiert und den Branch `post-products` erstellt.
+- Die Anfrage zuerst mit REST Client getestet: `POST /products` mit einem Testprodukt. Mit einem GET kontrolliert, dass es in der Datenbank ist.
+- Den Typ `new-product.ts` erstellt und `createProduct()` im bestehenden `product-service` ergänzt. Den Test dazu geschrieben.
+- Das Formular `product-form` mit fünf Feldern (Name, Supplier ID, Category ID, Unit, Price) nach dem Vorbild «New shipper» gebaut.
+- Route `/products/new` und Menülink «New product» ergänzt.
+- Den Fehlerfall getestet:
+- Die Barrierefreiheit in Firefox geprüft und den Abschnitt «Lieferanten anzeigen» im README geschrieben.
+- Committet, den Branch gepusht und einen Pull Request eröffnet. Anfrage für eine Review an Patricia gesendet.
+
+**Was gut lief:** Mit dem Gerüst im README ist klar, wo jede Person ihren Use Case beschreibt. Ich habe gelernt, wie Git und GitHub zusammenhängen, und wie ich bei einem Pull Request eine Review von Patricia anfordere. Im Umgang mit GitHub bin ich sicherer geworden. Mit dem festen Ablauf (Branch, Test, Seite, README, Pull Request) wurde jeder Use Case schneller.
 
 **Was nicht so gut lief:**
+
 - Beim Push meldete GitHub «Password authentication is not supported». Ich musste einen Personal Access Token erstellen.
 - Beim Arbeiten zu zweit müssen mögliche Konflikte berücksichtigt werden. Darum habe ich eine allgemeine Struktur für das README erstellt. Trotzdem gab es einen Konflikt im README, den ich auf GitHub gelöst habe.
+
 
 
 ### Mina Bleve 
