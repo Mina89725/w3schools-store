@@ -10,7 +10,7 @@
 @if (deleteRefusal()) {
   <div class="message message-error" role="alert">
     <h2>The product could not be deleted</h2>
-    <p>The REST API refused it: {{ deleteRefusal() }}</p>
+    <p>{{ deleteRefusal() }}</p>
   </div>
 }
 @if (deleteFailed()) {

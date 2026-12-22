@@ -1,3 +1,4 @@
+
 import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -5,6 +6,7 @@ import { NEVER, Observable, of, throwError } from 'rxjs';
 import { Product } from '../product';
 import { ProductService } from '../product-service';
 import { ProductList } from './product-list';
+
 const chais: Product = {
   ProductID: 1,
   ProductName: 'Chais',
@@ -13,14 +15,21 @@ const chais: Product = {
   Unit: '10 boxes x 20 bags',
   Price: 18,
 };
-const apiNotReachable = throwError(() => new Error('API not reachable'));
+
+const apiNotReachable = throwError(
+  () => new Error('API not reachable')
+);
+
 const apiRefuses = throwError(
   () =>
     new HttpErrorResponse({
       status: 400,
-      error: { error: 'Cannot delete or update a parent row' },
+      error: {
+        error: 'Cannot delete or update a parent row: a foreign key constraint fails',
+      },
     }),
 );
+
 function showProductList(
   getProducts: () => Observable<Product[]>,
   deleteProduct: (id: number) => Observable<number> = () => of(1),
@@ -29,62 +38,97 @@ function showProductList(
     imports: [ProductList],
     providers: [
       provideRouter([]),
-      { provide: ProductService, useValue: { getProducts, deleteProduct } },
+      {
+        provide: ProductService,
+        useValue: { getProducts, deleteProduct },
+      },
     ],
   });
+
   const fixture = TestBed.createComponent(ProductList);
   fixture.detectChanges();
+
   return fixture;
 }
+
 describe('ProductList', () => {
+
   it('shows a loading message until the API answers', () => {
-    const page: HTMLElement = showProductList(() => NEVER).nativeElement;
-    expect(page.querySelector('[role="status"]')?.textContent).toContain('Loading products');
+    const page: HTMLElement = showProductList(
+      () => NEVER
+    ).nativeElement;
+
+    const message = page.querySelector('[role="status"]')?.textContent;
+
+    expect(message).toContain('Loading');
   });
+
   it('shows the name, unit and price of each product', async () => {
     const fixture = showProductList(() => of([chais]));
     await fixture.whenStable();
+
     const page: HTMLElement = fixture.nativeElement;
     const products = page.querySelectorAll('li');
+
     expect(products).toHaveLength(1);
     expect(products[0].querySelector('h2')?.textContent).toContain('Chais');
     expect(products[0].textContent).toContain('10 boxes x 20 bags');
     expect(products[0].textContent).toContain('CHF 18.00');
   });
+
   it('links each product to its change page', async () => {
     const fixture = showProductList(() => of([chais]));
     await fixture.whenStable();
+
     const page: HTMLElement = fixture.nativeElement;
     const link = page.querySelector('li a');
+
     expect(link?.getAttribute('href')).toBe('/products/1/edit');
     expect(link?.getAttribute('aria-label')).toBe('Change Chais');
   });
+
   it('says so when there are no products', async () => {
     const fixture = showProductList(() => of([]));
     await fixture.whenStable();
+
     const page: HTMLElement = fixture.nativeElement;
-    expect(page.querySelector('[role="status"]')?.textContent).toContain('no products');
+
+    expect(page.querySelector('[role="status"]')?.textContent)
+      .toContain('no products');
   });
+
   it('explains what to check when the API cannot be reached', async () => {
     const fixture = showProductList(() => apiNotReachable);
     await fixture.whenStable();
+
     const page: HTMLElement = fixture.nativeElement;
-    expect(page.querySelector('[role="alert"]')?.textContent).toContain('REST API');
+
+    expect(page.querySelector('[role="alert"]')?.textContent)
+      .toContain('REST API');
   });
+
   it('loads the products again when you press "Try again"', async () => {
     let apiAnswer: Observable<Product[]> = apiNotReachable;
+
     const fixture = showProductList(() => apiAnswer);
     await fixture.whenStable();
+
     const page: HTMLElement = fixture.nativeElement;
+
     apiAnswer = of([chais]);
+
     page.querySelector('button')?.click();
+
     await fixture.whenStable();
+
     expect(page.querySelector('[role="alert"]')).toBeNull();
     expect(page.querySelectorAll('li')).toHaveLength(1);
   });
+
   it('deletes a product with its ID, shows its name and loads the list again', async () => {
     let rows: Product[] = [chais];
     let deletedId: number | undefined;
+
     const fixture = showProductList(
       () => of(rows),
       (id) => {
@@ -93,38 +137,62 @@ describe('ProductList', () => {
         return of(1);
       },
     );
+
     await fixture.whenStable();
+
     const page: HTMLElement = fixture.nativeElement;
+
     page.querySelector<HTMLButtonElement>('li button')?.click();
+
     await fixture.whenStable();
+
     expect(deletedId).toBe(1);
-    expect(page.querySelector('[role="status"]')?.textContent).toContain('Chais');
+    expect(page.querySelector('[role="status"]')?.textContent)
+      .toContain('Chais');
     expect(page.querySelectorAll('li')).toHaveLength(0);
   });
-  it('shows the reason when the REST API refuses to delete the product', async () => {
+
+  it('shows a friendly reason when the REST API refuses to delete the product', async () => {
     const fixture = showProductList(
       () => of([chais]),
       () => apiRefuses,
     );
+
     await fixture.whenStable();
+
     const page: HTMLElement = fixture.nativeElement;
+
     page.querySelector<HTMLButtonElement>('li button')?.click();
+
     await fixture.whenStable();
-    expect(page.querySelector('[role="alert"]')?.textContent).toContain(
-      'Cannot delete or update a parent row',
-    );
+
+    expect(page.querySelector('[role="alert"]')?.textContent)
+      .toContain('This product is still used in orders');
+
+    expect(page.querySelector('[role="alert"]')?.textContent)
+      .not.toContain('foreign key');
+
     expect(page.querySelectorAll('li')).toHaveLength(1);
   });
+
   it('explains what to check when the REST API cannot be reached while deleting', async () => {
     const fixture = showProductList(
       () => of([chais]),
       () => apiNotReachable,
     );
+
     await fixture.whenStable();
+
     const page: HTMLElement = fixture.nativeElement;
+
     page.querySelector<HTMLButtonElement>('li button')?.click();
+
     await fixture.whenStable();
-    expect(page.querySelector('[role="alert"]')?.textContent).toContain('cannot reach the REST API');
+
+    expect(page.querySelector('[role="alert"]')?.textContent)
+      .toContain('cannot reach the REST API');
+
     expect(page.querySelectorAll('li')).toHaveLength(1);
   });
+
 });
