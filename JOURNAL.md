@@ -121,25 +121,17 @@ gemergt wird.
 ### Mina Bleve 
 #### 14.–15.12.2026
 
-**Was ich gemacht habe:** Use Case «Kunden anzeigen» (Branch `get-customers`)
+**Was ich gemacht habe: «Kunden anzeigen» (GET)** 
 
-- Branch `get-customers` erstellt (`git switch -c get-customers`).
-- Datenbank und REST-API mit Docker gestartet und
-  http://localhost:3000/customers im Browser angeschaut, um die Feldnamen zu notieren.
-- Modell `customer.ts` erstellt.
-- Service mit `ng generate` angelegt: zuerst den Test `customer-service.spec.ts`
-  geschrieben, dann `customer-service.ts` mit der Methode `getCustomers()`.
-- Seite mit `ng generate` angelegt: zuerst den Test `customer-list.spec.ts` (rot), dann
-  `customer-list.ts` und `customer-list.html`, danach war der Test grün (16 von 16).
-  Die Datei `customer-list.css` bleibt leer, weil die Seite die gemeinsamen Stile
-  verwendet.
-- Route `/customers` in `app.routes.ts` und Menülink in `app.html` ergänzt.
+- Branch `get-customers` erstellt.
+- Datenbank und REST-API mit Docker gestartet und http://localhost:3000/customers im Browser angeschaut, um die Feldnamen zu notieren.
+- Alle die betroffene Dataien angepasst und Tests durchgeführt.
 
 **Was gut lief:** 
 Mit den Dateien der Produkte als Beispiel konnte ich die Dateien für die Kunden erstellen.
 
 **Was nicht so gut lief:** 
-Ich führte `npm test` im falschen Ordner (`~`) aus (Fehler `ENOENT package.json`). Die Befehle gehören in `~/w3schools-store`. Beim Start meldete sich «Port 4200 is already in use», weil die App schon in einem anderen Terminal lief.
+Ich führte `npm test` im falschen Ordner (`~`) aus (Fehler `ENOENT package.json`). Die Befehle gehören in `~/w3schools-store`. 
 
 
 
