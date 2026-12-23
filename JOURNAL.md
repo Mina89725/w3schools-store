@@ -72,8 +72,37 @@ gemergt wird.
 
 
 
+### Mina Bleve 
+#### 22.12.2026
+
+**Was ich gemacht habe:** Zwei Use Cases bearbeitet (Produkt bearbeiten, Produkt löschen)
+
+**Use Case 4: «Produkt bearbeiten» (PATCH)**
+- Nachdem Patricia den Pull Request von «Produkt hinzufügen» gemergt hatte, habe ich den main aktualisiert und den Branch patch-products erstellt.
+- Die Anfrage zuerst mit REST Client getestet: PATCH auf ein Testprodukt und mit GET kontrolliert, dass die Werte geändert wurden.
+- getProduct() und updateProduct() im product-service ergänzt, jeweils mit Test.
+- Die Seite «Change product» nach dem Vorbild des Formulars «New product» gebaut. 
+- Den Fehlerfall getestet.
+- Die Barrierefreiheit der Seite in Firefox geprüft.
+- Den Abschnitt «Produkt bearbeiten» im README geschrieben, committet, den Branch gepusht und einen Pull Request eröffnet.
 
 
+**Use Case 5: «Produkt löschen» (DELETE)**
+- Den Branch delete-products erstellt und die Anfrage zuerst mit REST Client getestet: DELETE auf ein Testprodukt und mit GET kontrolliert, dass die Liste leer ist.
+- deleteProduct() im product-service ergänzt und den Button «Delete» auf jeder Karte hinzugefügt.
+- Den Fehlerfall getestet.
+- Die Barrierefreiheit der Seite in Firefox geprüft.
+- Den Abschnitt «Produkt löschen» im README geschrieben, committet, den Branch gepusht und einen Pull Request eröffnet. Patricia als Reviewerin angefragt.
+
+**Weitere Umsetzungen**
+- Die technische Fehlermeldung der Datenbank durch einen verständlichen Satz ersetzt.
+- Die Buttons «Change» und «Delete» vereinheitlicht.
+- Im README die Startanleitung und die Navigation ergänzt und die Beschreibungen der Use Cases klarer formuliert.
+
+**Was gut lief:** Die Beispiele «New shipper» und «New product» waren gute Vorlagen für das Bearbeiten und Löschen. Der Test mit REST Client hat gezeigt, dass die API die Daten annimmt, bevor ich Angular programmiert habe.  
+
+**Was nicht so gut lief:**
+- Einige Dateien habe ich zuerst im falschen Ordner erstellt (zum Beispiel ~/src und /src statt im Projekt w3schools-store). Dadurch fehlten Änderungen im Projekt, und ein Test brach mit dem Fehler ab.
 
 
 ### Mina Bleve 
