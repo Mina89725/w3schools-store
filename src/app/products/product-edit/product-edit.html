@@ -9,10 +9,6 @@
 } @else if (loadFailed()) {
   <div class="message message-error" role="alert">
     <h2>The product could not be loaded</h2>
-    <p>
-      The store cannot reach the REST API. Check that it is running: open a terminal in
-      <code>~/w3schools-database</code> and run <code>docker-compose up -d</code>. Then reload the page.
-    </p>
   </div>
 } @else {
   <form class="form" [formRoot]="productForm">
@@ -98,16 +94,12 @@
   @if (refusal()) {
     <div class="message message-error" role="alert">
       <h2>The product could not be saved</h2>
-      <p>The REST API refused it: {{ refusal() }}</p>
+      <p>{{ refusal() }}</p>
     </div>
   }
   @if (saveFailed()) {
     <div class="message message-error" role="alert">
       <h2>The product could not be saved</h2>
-      <p>
-        The store cannot reach the REST API. Check that it is running: open a terminal in
-        <code>~/w3schools-database</code> and run <code>docker-compose up -d</code>. Then save again.
-      </p>
     </div>
   }
 }

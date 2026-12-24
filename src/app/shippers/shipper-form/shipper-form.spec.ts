@@ -35,6 +35,7 @@ describe('ShipperForm', () => {
   it('shows the error of a field only after you have left it', async () => {
     const fixture = showShipperForm(() => of(4));
     const page: HTMLElement = fixture.nativeElement;
+
     expect(page.querySelector('.field-error')).toBeNull();
 
     page.querySelector('#shipper-name')?.dispatchEvent(new Event('blur'));
@@ -100,7 +101,7 @@ describe('ShipperForm', () => {
     expect(page.querySelector<HTMLInputElement>('#shipper-name')?.value).toBe('');
   });
 
-  it('shows the reason when the REST API refuses the shipper', async () => {
+  it('says in one simple sentence that a text is too long when the REST API refuses the shipper', async () => {
     const fixture = showShipperForm(() => apiRefuses);
     const page: HTMLElement = fixture.nativeElement;
 
@@ -108,11 +109,14 @@ describe('ShipperForm', () => {
     page.querySelector('button')?.click();
     await fixture.whenStable();
 
-    expect(page.querySelector('[role="alert"]')?.textContent).toContain('Data too long for column');
-    expect(page.querySelector('[role="alert"]')?.textContent).not.toContain('cannot reach');
+    const message = page.querySelector('[role="alert"]')?.textContent;
+    expect(message).toContain('The shipper could not be saved');
+    expect(message).toContain('One of the texts is too long.');
+    expect(message).not.toContain('Data too long for column');
+    expect(message).not.toContain('REST API');
   });
 
-  it('explains what to check when the REST API cannot be reached', async () => {
+  it('tells the user that the shipper could not be saved, without any technical text', async () => {
     const fixture = showShipperForm(() => apiNotReachable);
     const page: HTMLElement = fixture.nativeElement;
 
@@ -120,9 +124,10 @@ describe('ShipperForm', () => {
     page.querySelector('button')?.click();
     await fixture.whenStable();
 
-    expect(page.querySelector('[role="alert"]')?.textContent).toContain(
-      'cannot reach the REST API',
-    );
+    const message = page.querySelector('[role="alert"]')?.textContent;
+    expect(message).toContain('The shipper could not be saved');
+    expect(message).not.toContain('REST API');
+    expect(message).not.toContain('docker-compose');
     expect(page.querySelector<HTMLInputElement>('#shipper-name')?.value).toBe('Speedy Mail');
   });
 
@@ -130,6 +135,7 @@ describe('ShipperForm', () => {
     let apiAnswer: Observable<number> = apiNotReachable;
     const fixture = showShipperForm(() => apiAnswer);
     const page: HTMLElement = fixture.nativeElement;
+
     fillInSpeedyMail(page);
     page.querySelector('button')?.click();
     await fixture.whenStable();
