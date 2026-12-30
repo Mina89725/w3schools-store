@@ -51,19 +51,24 @@ gemergt wird.
 <!-- Nach jeder Arbeitssitzung ein Eintrag unter Deinem Vornamen, der neueste oben. Habt Ihr zusammen gearbeitet, schreibt eine Person den Eintrag und nennt alle Beteiligten. -->
 
 ### Patricia Thillaiyampalam-Kocher
+
+#### 30.12.2026
+
+- Gemacht: Use Case «Kategorien anzeigen» (GET /categories) umgesetzt, im Browser getestet und dokumentiert. Einen automatisierten Service-Test erstellt.
+- Gut gelaufen: Alle acht Kategorien werden korrekt angezeigt. Die 41 automatisierten Tests waren erfolgreich. Die Prüfung der Barrierefreiheit ergab keine Probleme.
+- Nicht so gut gelaufen: Das Zusammenspiel von TypeScript, Angular-Komponente, Service und REST-API ist für mich noch anspruchsvoll. Ich möchte mein Verständnis dafür weiter vertiefen.
+
 #### 21.12.2026
 - Gemacht: Die Use Cases «Kunden anzeigen» (GET /customers) und «Lieferanten anzeigen» (GET /suppliers) lokal getestet und die Pull Requests reviewed.
 - Gut gelaufen: Beide Ansichten konnten erfolgreich aufgerufen und die Daten aus der REST-API korrekt angezeigt werden.
 - Nicht so gut gelaufen: Die VM war zunächst noch mit dem Repository des Dozenten verbunden. Nach der Umstellung auf unseren gemeinsamen Fork konnten beide Branches erfolgreich geladen und getestet werden.
 
-### Patricia Thillaiyampalam-Kocher
 #### 05.12.2026
 - Gemacht: Lernziel definiert
 - Gut gelaufen: -
 - Nicht so gut gelaufen: -
 
 
-### Patricia Thillaiyampalam-Kocher
 #### 28.11.2026
 - Gemacht: Konzept ausgearbeitet und in Journal übertragen
 - Gut gelaufen: Das Konzept ist greifbar und macht Lust auf mehr

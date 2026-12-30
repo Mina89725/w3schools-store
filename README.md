@@ -162,6 +162,37 @@ Der aktive Menülink ist hervorgehoben (`routerLinkActive`) und trägt `aria-cur
 
 ### Kategorien anzeigen (GET)
 
+**Funktion** Die Seite «Categories» zeigt alle Kategorien
+aus der Datenbank mit Namen und Beschreibung als Karten an.
+
+**Endpoint und Methode:** `GET /api/categories`. Der Angular-Entwicklungsserver
+leitet die Anfrage an `GET http://localhost:3000/categories` weiter.
+
+**Im Browser ausprobieren:**
+
+1. Datenbank, REST-API und Angular starten.
+2. http://localhost:4200 öffnen.
+3. Im Menü auf «Categories» klicken.
+4. Die acht Kategorien werden mit Namen und Beschreibung angezeigt.
+
+**Beteiligte Dateien** (in `src/app/`):
+
+- `categories/category.ts` – Datenmodell
+- `categories/category-service.ts` – Kommunikation mit der REST-API
+- `categories/category-list/category-list.ts` – Angular-Komponente
+- `categories/category-list/category-list.html` – Darstellung der Kategorien
+- `categories/category-list/category-list.css` – Seitenspezifische Gestaltung
+- `categories/category-service.spec.ts` – Service-Test
+- `categories/category-list/category-list.spec.ts` – Komponententest
+- `app.routes.ts` – Route zur Kategorienansicht
+- `app.html` – Menülink «Categories»
+
+**Tests:** `npm test` wurde erfolgreich ausgeführt (41 Tests).
+Der CategoryService-Test prüft die GET-Anfrage und die zurückgegebenen Daten.
+
+**Barrierefreiheit:** Die Seite wurde in Firefox geprüft.
+Die Navigation ist mit der Tastatur bedienbar.
+Bei der Überprüfung wurden keine Probleme festgestellt.
 
 ### Produkt hinzufügen (POST)
 
