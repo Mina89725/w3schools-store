@@ -10,16 +10,12 @@
 @if (deleteRefusal()) {
   <div class="message message-error" role="alert">
     <h2>The product could not be deleted</h2>
-    <p>The REST API refused it: {{ deleteRefusal() }}</p>
+    <p>{{ deleteRefusal() }}</p>
   </div>
 }
 @if (deleteFailed()) {
   <div class="message message-error" role="alert">
     <h2>The product could not be deleted</h2>
-    <p>
-      The store cannot reach the REST API. Check that it is running: open a terminal in
-      <code>~/w3schools-database</code> and run <code>docker-compose up -d</code>. Then try again.
-    </p>
   </div>
 }
 @if (products.isLoading()) {
@@ -27,10 +23,6 @@
 } @else if (products.error()) {
   <div class="message message-error" role="alert">
     <h2>The products could not be loaded</h2>
-    <p>
-      The store cannot reach the REST API. Check that it is running: open a terminal in
-      <code>~/w3schools-database</code> and run <code>docker-compose up -d</code>.
-    </p>
     <button type="button" (click)="products.reload()">Try again</button>
   </div>
 } @else if (products.value()?.length === 0) {
@@ -45,18 +37,22 @@
         <p class="product-price">
           <span class="currency">CHF</span> {{ product.Price | number: '1.2-2' }}
         </p>
-        <a
-          [routerLink]="['/products', product.ProductID, 'edit']"
-          [attr.aria-label]="'Change ' + product.ProductName"
-          >Change</a
-        >
-        <button
-          type="button"
-          (click)="deleteProduct(product)"
-          [attr.aria-label]="'Delete ' + product.ProductName"
-        >
-          Delete
-        </button>
+        <div class="card-actions">
+          <button
+            type="button"
+            (click)="changeProduct(product)"
+            [attr.aria-label]="'Change ' + product.ProductName"
+          >
+            Change
+          </button>
+          <button
+            type="button"
+            (click)="deleteProduct(product)"
+            [attr.aria-label]="'Delete ' + product.ProductName"
+          >
+            Delete
+          </button>
+        </div>
       </li>
     }
   </ul>

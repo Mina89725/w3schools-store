@@ -1,13 +1,16 @@
 import { Component, Injector, afterNextRender, inject, signal } from '@angular/core';
 import { FieldTree, FormField, FormRoot, form, maxLength, min, required } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
-import { refusalReason } from '../../api';
+import { refusalReason, understandableReason } from '../../api';
 import { NewProduct } from '../new-product';
 import { ProductService } from '../product-service';
+
 const longestText = 255;
+
 function emptyProduct(): NewProduct {
   return { ProductName: '', SupplierID: 0, CategoryID: 0, Unit: '', Price: 0 };
 }
+
 @Component({
   imports: [FormField, FormRoot],
   selector: 'app-product-form',
@@ -16,10 +19,12 @@ function emptyProduct(): NewProduct {
 export class ProductForm {
   private readonly productService = inject(ProductService);
   private readonly injector = inject(Injector);
+
   protected readonly product = signal(emptyProduct());
   protected readonly savedProductId = signal<number | undefined>(undefined);
   protected readonly refusal = signal<string | undefined>(undefined);
   protected readonly saveFailed = signal(false);
+
   protected readonly productForm = form(
     this.product,
     (field) => {
@@ -42,9 +47,11 @@ export class ProductForm {
       },
     },
   );
+
   protected showsError<T>(field: FieldTree<T>): boolean {
     return field().touched() && field().invalid();
   }
+
   private focusFirstInvalidFieldAfterRender() {
     afterNextRender(
       () => {
@@ -54,6 +61,7 @@ export class ProductForm {
       { injector: this.injector },
     );
   }
+
   private async saveProduct() {
     this.clearMessages();
     try {
@@ -64,15 +72,17 @@ export class ProductForm {
       this.showSaveError(error);
     }
   }
+
   private clearMessages() {
     this.savedProductId.set(undefined);
     this.refusal.set(undefined);
     this.saveFailed.set(false);
   }
+
   private showSaveError(error: unknown) {
     const reason = refusalReason(error);
     if (reason) {
-      this.refusal.set(reason);
+      this.refusal.set(understandableReason(reason));
       return;
     }
     this.saveFailed.set(true);

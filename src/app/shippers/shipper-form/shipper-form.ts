@@ -1,7 +1,7 @@
 import { Component, Injector, afterNextRender, inject, signal } from '@angular/core';
 import { FieldTree, FormField, FormRoot, form, maxLength, required } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
-import { refusalReason } from '../../api';
+import { refusalReason, understandableReason } from '../../api';
 import { NewShipper } from '../new-shipper';
 import { ShipperService } from '../shipper-service';
 
@@ -79,7 +79,7 @@ export class ShipperForm {
   private showSaveError(error: unknown) {
     const reason = refusalReason(error);
     if (reason) {
-      this.refusal.set(reason);
+      this.refusal.set(understandableReason(reason));
       return;
     }
     this.saveFailed.set(true);
