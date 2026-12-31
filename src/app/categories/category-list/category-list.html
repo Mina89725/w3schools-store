@@ -1,0 +1,25 @@
+<div class="page-header">
+  <h1>Categories</h1>
+</div>
+
+@if (categories.isLoading()) {
+  <p class="message">Loading categories…</p>
+} @else if (categories.error()) {
+  <p class="message message-error">
+    The categories could not be loaded.
+  </p>
+  <button type="button" (click)="categories.reload()">
+    Try again
+  </button>
+} @else {
+  <div class="card-grid">
+    @for (category of categories.value(); track category.CategoryID) {
+      <article class="card">
+        <h2>{{ category.CategoryName }}</h2>
+        <p>{{ category.Description }}</p>
+      </article>
+    } @empty {
+      <p class="message">No categories found.</p>
+    }
+  </div>
+}
