@@ -82,8 +82,25 @@ gemergt wird.
 
 
 
+### Mina Bleve 
+
+#### 02.01.2027
+**Was ich gemacht habe:** Pull Request von Patricia: «Kategorie hinzufügen» (POST /categories) getestet und gemergt.
+
+**Was gut lief:** Ich konnte eine neue Kategorie über das Formular erfassen und die erstellte Kategorie anschliessend unter «Alle Kategorien» anzeigen lassen.
+**Was nicht so gut lief:** Die Schrift im Feld «Description» war nicht einheitlich mit der Schrift im Feld «Category Name».
+
+
 
 ### Mina Bleve 
+
+#### 30.12.2026
+**Was ich gemacht habe:** Pull Request von Patricia: Der Use Case «Kategorien anzeigen» (GET /categories) wurde getestet und gemergt.
+
+**Was gut lief:** Ich konnte die Kategorien erfolgreich über das Menü auswählen und anzeigen lassen.
+**Was nicht so gut lief:** nichts.
+
+
 #### 22.12.2026
 
 **Was ich gemacht habe:** Zwei Use Cases bearbeitet (Produkt bearbeiten, Produkt löschen)
