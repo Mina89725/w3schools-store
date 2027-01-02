@@ -277,6 +277,7 @@ fehlendem Kategorienamen deaktiviert.
 ### Kategorie bearbeiten (PATCH)
 
 
+
 ### Produkt löschen (DELETE)
 
 

@@ -54,6 +54,12 @@ gemergt wird.
 
 #### 02.01.2027
 
+- Gemacht: Use Case «Kategorie bearbeiten» (PATCH /categories) umgesetzt, getestet und dokumentiert. Die Gestaltung der Eingabefelder zentral vereinheitlicht.
+- Gut gelaufen: Bestehende Kategorien können geladen, bearbeitet und gespeichert werden. Alle 45 automatisierten Tests waren erfolgreich.
+- Nicht so gut gelaufen: Der Komponententest musste aufgrund der Abhängigkeit von ActivatedRoute und des asynchronen Ladens der Daten angepasst werden.
+
+#### 02.01.2027
+
 - Gemacht: Use Case «Kategorie hinzufügen» (POST /categories) umgesetzt, getestet und dokumentiert. Einen automatisierten POST-Test ergänzt.
 - Gut gelaufen: Die Testkategorie konnte erfolgreich gespeichert und in der Kategorienübersicht angezeigt werden. Alle automatisierten Tests waren erfolgreich.
 - Nicht so gut gelaufen: Eine fehlende geschweifte Klammer im HTML führte zu einem Kompilierungsfehler. Zudem war ein Menüpunkt doppelt vorhanden. Beide Fehler konnten behoben werden.
