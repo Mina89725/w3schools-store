@@ -1,0 +1,39 @@
+<div class="page-header">
+  <h1>Edit category</h1>
+</div>
+
+@if (loading()) {
+  <p class="message">Loading category…</p>
+} @else if (loadFailed()) {
+  <p class="message message-error">
+    The category could not be loaded.
+  </p>
+} @else {
+  <form class="form" (ngSubmit)="saveCategory()" #categoryForm="ngForm">
+
+    <div class="form-field">
+      <label for="categoryName">Category name</label>
+      <input id="categoryName" name="categoryName"
+             [(ngModel)]="categoryName" required />
+    </div>
+
+    <div class="form-field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description"
+                [(ngModel)]="description"></textarea>
+    </div>
+
+    <button type="submit" [disabled]="categoryForm.invalid || saving()">
+      Save changes
+    </button>
+
+  </form>
+
+  @if (success()) {
+    <p class="message message-success">Category successfully updated.</p>
+  }
+
+  @if (saveFailed()) {
+    <p class="message message-error">The changes could not be saved.</p>
+  }
+}

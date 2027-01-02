@@ -50,4 +50,30 @@ describe('CategoryService', () => {
 
   expect(await result).toBe(9);
 });
+it('updates an existing category', async () => {
+  TestBed.configureTestingModule({
+    providers: [provideHttpClient(), provideHttpClientTesting()],
+  });
+
+  const service = TestBed.inject(CategoryService);
+  const api = TestBed.inject(HttpTestingController);
+
+  const updatedCategory = {
+    CategoryName: 'Updated category',
+    Description: 'Updated description',
+  };
+
+  const result = firstValueFrom(
+    service.updateCategory(1, updatedCategory)
+  );
+
+  const request = api.expectOne('/api/categories/1');
+
+  expect(request.request.method).toBe('PATCH');
+  expect(request.request.body).toEqual(updatedCategory);
+
+  request.flush({ affectedRows: 1 });
+
+  expect(await result).toBe(1);
+});
 });

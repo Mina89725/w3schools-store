@@ -17,6 +17,15 @@
       <article class="card">
         <h2>{{ category.CategoryName }}</h2>
         <p>{{ category.Description }}</p>
+        <div class="card-actions">
+  <button
+    type="button"
+    [routerLink]="['/categories', category.CategoryID, 'edit']"
+    [attr.aria-label]="'Change ' + category.CategoryName"
+  >
+    Change
+  </button>
+</div>
       </article>
     } @empty {
       <p class="message">No categories found.</p>
