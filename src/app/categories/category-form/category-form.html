@@ -1,0 +1,36 @@
+<div class="page-header">
+  <h1>New category</h1>
+</div>
+
+<form class="form" (ngSubmit)="saveCategory()" #categoryForm="ngForm">
+  <div class="form-field">
+    <label for="categoryName">Category name</label>
+    <input
+      id="categoryName"
+      name="categoryName"
+      [(ngModel)]="categoryName"
+      required
+    />
+  </div>
+
+  <div class="form-field">
+    <label for="description">Description</label>
+    <textarea
+      id="description"
+      name="description"
+      [(ngModel)]="description"
+    ></textarea>
+  </div>
+
+  <button type="submit" [disabled]="categoryForm.invalid || saving()">
+    Save category
+  </button>
+</form>
+
+@if (success()) {
+  <p class="message message-success">Category successfully created.</p>
+}
+
+@if (saveFailed()) {
+  <p class="message message-error">The category could not be saved.</p>
+  }

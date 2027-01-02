@@ -218,6 +218,41 @@ Bei der Überprüfung wurden keine Probleme festgestellt.
 ### Kategorie hinzufügen (POST)
 
 
+**Was der Use Case tut:** Über die Seite «New category» können neue
+Kategorien mit Namen und Beschreibung erfasst werden. Nach erfolgreichem
+Speichern erscheint eine Erfolgsmeldung.
+
+**Endpoint und Methode:** `POST /api/categories`. Der Angular-Entwicklungsserver
+leitet die Anfrage an `POST http://localhost:3000/categories` weiter.
+
+**Im Browser ausprobieren:**
+
+1. Datenbank, REST-API und Angular starten.
+2. Im Menü auf «New category» klicken.
+3. Kategorienamen und Beschreibung eingeben.
+4. Auf «Save category» klicken.
+5. Unter «Categories» prüfen, ob die neue Kategorie angezeigt wird.
+
+**Beteiligte Dateien** (in `src/app/`):
+
+- `categories/new-category.ts`
+- `categories/category-service.ts`
+- `categories/category-form/category-form.ts`
+- `categories/category-form/category-form.html`
+- `categories/category-form/category-form.css`
+- `categories/category-form/category-form.spec.ts`
+- `categories/category-service.spec.ts`
+- `app.routes.ts`
+- `app.html`
+
+**Tests:** Die automatisierten Tests wurden erfolgreich ausgeführt.
+Der Service-Test prüft die POST-Methode, den Endpoint, die übermittelten
+Daten und die zurückgegebene ID.
+
+**Barrierefreiheit:** Die Eingabefelder sind beschriftet und das Formular
+ist vollständig mit der Tastatur bedienbar. Der Speicherbutton ist bei
+fehlendem Kategorienamen deaktiviert.
+
 ### Produkt bearbeiten (PATCH)
 
 

@@ -6,7 +6,8 @@
     <a routerLink="/customers" routerLinkActive="active" ariaCurrentWhenActive="page">Customers</a>
     <a routerLink="/suppliers" routerLinkActive="active" ariaCurrentWhenActive="page">Suppliers</a>
     <a routerLink="/shippers/new" routerLinkActive="active" ariaCurrentWhenActive="page">New shipper</a>
-    <a routerLink="/categories" routerLinkActive="active" ariaCurrentWhenActive="page">Categories</a>
+    <a routerLink="/categories" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Categories</a>
+<a routerLink="/categories/new" routerLinkActive="active" ariaCurrentWhenActive="page">New category</a>
   </nav>
 </header>
 <main class="site-main">
