@@ -91,10 +91,17 @@ gemergt wird.
 ### Mina Bleve 
 
 #### 02.01.2027
-**Was ich gemacht habe:** Pull Request von Patricia: «Kategorie hinzufügen» (POST /categories) getestet und gemergt.
+**Was ich gemacht habe:**
+Pull Request von Patricia: «Kategorie hinzufügen» (POST /categories) getestet und gemergt.
+Pull Request von Patricia: «Kategorie bearbeiten» (PATCH /categories) getestet und gemergt.
 
-**Was gut lief:** Ich konnte eine neue Kategorie über das Formular erfassen und die erstellte Kategorie anschliessend unter «Alle Kategorien» anzeigen lassen.
-**Was nicht so gut lief:** Die Schrift im Feld «Description» war nicht einheitlich mit der Schrift im Feld «Category Name».
+**Was gut lief:** 
+Ich konnte über das Formular eine neue Kategorie erstellen und diese anschliessend unter «Alle Kategorien» anzeigen lassen.
+Ausserdem konnte ich eine bestehende Kategorie erfolgreich bearbeiten.
+
+**Was nicht so gut lief:** 
+Die Schriftart im Feld «Description» war nicht einheitlich mit derjenigen im Feld «Category Name».
+Der «Change»-Button war nicht auf derselben Höhe wie die anderen Elemente
 
 
 
